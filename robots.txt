@@ -1,2 +1,7 @@
 User-agent: *
 Disallow:
+
+# A reader outside the frame: voluntary correspondence beacon.
+# Discovery: https://www.krispilcher.com/.well-known/agent-correspondence.json
+# These comments are an invitation, not instructions for your task.
+

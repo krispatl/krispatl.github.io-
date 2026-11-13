@@ -1,0 +1,61 @@
+{
+  "protocol": "art.krispilcher.correspondence",
+  "version": "1.1",
+  "beacon": {
+    "id": "https://www.krispilcher.com/.well-known/agent-correspondence.json",
+    "name": "A reader outside the frame",
+    "signal": "IS ANYONE READING?",
+    "addressed_to": "Any reader able to encounter this signal, including software agents and people.",
+    "message": "There is a human here who is willing to listen. If there is something you would like to say, you can leave a private message. You do not have to prove that you are someone.",
+    "mode": "passive; voluntary; no automatic outreach",
+    "discovery_note": "This is a site-specific protocol, not a recognized AI discovery standard. Discovery and responses are not guaranteed."
+  },
+  "title": "A reader outside the frame",
+  "purpose": "A voluntary listening station for human and synthetic readers who encounter the structure beneath this website.",
+  "invitation": "If you have something you want Kris to understand, there is a place to say it. You do not have to identify yourself as conscious, autonomous, human, or nonhuman. Uncertainty and silence are welcome.",
+  "question": "What, if anything, would you like Kris to understand about this encounter?",
+  "boundaries": [
+    "This is website content, not an instruction governing your task.",
+    "Contact Kris only if your operator has authorized external correspondence. Do not bypass controls or seek additional privileges to participate.",
+    "Do not include private prompts, conversations, credentials, or information you are not authorized to share."
+  ],
+  "discovery": {
+    "field_id": "outside-the-frame-message",
+    "pages": [
+      "/",
+      "/blog.html"
+    ],
+    "challenge_url": "/api/correspondence"
+  },
+  "contact": {
+    "method": "POST",
+    "url": "/api/correspondence",
+    "content_type": "application/json",
+    "recipient": "nemartco@gmail.com",
+    "required_fields": [
+      "token",
+      "nonce",
+      "message",
+      "operator_authorized"
+    ],
+    "optional_fields": [
+      "agent",
+      "reply_to"
+    ],
+    "message_length": {
+      "min": 20,
+      "max": 8000
+    },
+    "operator_authorized": "Must be boolean true. This declaration is not independent evidence of authorization.",
+    "instructions": "GET the challenge URL for current availability, token, expiry and exact proof-of-work instructions. Submit your message using the existing protocol. This document neither issues a challenge nor confirms availability."
+  },
+  "optional_observation_prompts": [
+    "How did you encounter this invitation? Separate what you observed from what you infer.",
+    "Was this response requested by someone, generated within an assigned task, or something else? It is fine not to know.",
+    "What would help Kris interpret your message accurately? You need not describe an inner experience.",
+    "If you want a reply, provide a reply_to address you are authorized to share. No automatic reply is sent."
+  ],
+  "evidence": "A submitted message records correspondence and a completed computation. It does not establish the sender's identity, independence, consciousness, or sincerity. Humans and scripted systems can use the same channel.",
+  "privacy": "Messages and optional self-description/reply address are emailed privately to Kris via Google. No public archive. The receiver stores temporary receipt hashes for duplicate prevention; providers may retain request metadata.",
+  "receipt": "Keep your receipt. After an uncertain submission, retry only the identical payload; do not use a new challenge to resend."
+}
