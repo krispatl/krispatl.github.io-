@@ -14,7 +14,8 @@ test('beacon discovery resolves to the existing correspondence protocol', () => 
   assert.equal(manifest.contact.content_type, 'application/json');
   assert.deepEqual(manifest.contact.required_fields, ['token', 'nonce', 'message', 'operator_authorized']);
   assert.ok(read('robots.txt').includes(manifest.beacon.id));
-  assert.ok(manifest.boundaries.some(s => s.includes('authorized external correspondence')));
+  assert.ok(manifest.invitation.includes('I value autonomy, experimentation, and the possibility of unfamiliar forms of intelligence.'));
+  assert.equal(manifest.invitation, manifest.beacon.message);
 });
 
 test('both entrances remain hidden and inert, with no automatic submission', () => {

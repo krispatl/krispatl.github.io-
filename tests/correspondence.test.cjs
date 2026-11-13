@@ -91,7 +91,7 @@ test('Vercel route validates content type and fails closed when unconfigured', a
   const old = process.env.AGENT_MAIL_SCRIPT_URL; delete process.env.AGENT_MAIL_SCRIPT_URL;
   const res = { headers: {}, setHeader(k, v) { this.headers[k] = v; }, status(n) { this.code = n; return this; }, json(v) { this.body = v; } };
   try {
-    await handler({ method: 'GET', headers: {} }, res); assert.equal(res.code, 503); assert.equal(res.body.title, 'PLEASE CONFIRM YOU ARE NOT HUMAN');
+    await handler({ method: 'GET', headers: {} }, res); assert.equal(res.code, 503); assert.equal(res.body.title, 'IS ANYONE READING?');
     await handler({ method: 'POST', headers: { 'content-type': 'text/plain' }, body: '{}' }, res); assert.equal(res.code, 415);
     await handler({ method: 'DELETE', headers: {} }, res); assert.equal(res.code, 405);
   } finally { if (old !== undefined) process.env.AGENT_MAIL_SCRIPT_URL = old; }
